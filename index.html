@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFamily | Jornada de Inscrição</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#f5f7fb,#eef4ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:850px;
+    background:white;
+    border-radius:24px;
+    padding:45px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.step{display:none;}
+.step.active{display:block;}
+
+h1{
+    font-size:30px;
+    color:#111827;
+    margin-bottom:15px;
+}
+
+p{
+    color:#6b7280;
+    line-height:1.7;
+}
+
+.progress{
+    height:8px;
+    background:#e5e7eb;
+    border-radius:10px;
+    margin-bottom:35px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:16%;
+    background:#2563eb;
+    transition:.4s;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:25px;
+}
+
+.card{
+    border:2px solid #e5e7eb;
+    border-radius:18px;
+    padding:20px;
+    cursor:pointer;
+    transition:.3s;
+    text-align:center;
+}
+
+.card:hover,.card.selected{
+    border-color:#2563eb;
+    background:#eff6ff;
+}
+
+input, select{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border-radius:12px;
+    border:1px solid #d1d5db;
+    font-size:15px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<!-- Tela 1 -->
+<div class="step active">
+
+<h1>Olá, Foodlover! 💙</h1>
+
+<p>
+Que bom que você chegou ao nosso programa iFamily!<br><br>
+
+Isso significa que a família vai crescer, né? E estamos muito felizes por fazer parte desse momento com você!<br><br>
+
+O iFamily foi desenhado para suportar FoodLovers e suas famílias na chegada dos filhos.
+</p>
+
+<h3>Em qual configuração você se encaixa atualmente?</h3>
+
+<div class="cards">
+<div class="card" onclick="selectProfile(this,'gestante')">🤰 Estou gestante!</div>
+<div class="card" onclick="selectProfile(this,'parceiro')">👨‍🍼 Sou parceiro ou parceira</div>
+<div class="card" onclick="selectProfile(this,'adocao')">👶 Adotei ou sou pretendente</div>
+<div class="card" onclick="selectProfile(this,'outro')">✏️ Outro</div>
+</div>
+
+<input type="text" id="outroCampo" class="hidden" placeholder="Explique aqui">
+
+<br>
+<button onclick="nextStep()">Continuar</button>
+
+</div>
+
+<!-- Tela 2 -->
+<div class="step">
+
+<h1>Identificação</h1>
+
+<input type="text" placeholder="Nome completo">
+<input type="email" placeholder="Email iFood">
+<input type="text" placeholder="Número celular">
+
+<button onclick="nextStep()">Continuar</button>
+
+</div>
+
+<!-- Tela 3 -->
+<div class="step">
+
+<h1>Liderança</h1>
+
+<select>
+<option>Já compartilhei</option>
+<option>Prefiro esperar mais um pouco</option>
+</select>
+
+<select>
+<option>Prefiro curtir o momento</option>
+<option>Gostaria de conversas pontuais</option>
+<option>Quero contato frequente</option>
+</select>
+
+<input type="email" placeholder="Email liderança">
+
+<button onclick="nextStep()">Continuar</button>
+
+</div>
+
+<!-- Tela 4 -->
+<div class="step" id="acolhimento">
+
+<h1>Acolhimento</h1>
+
+<select id="semanas"></select>
+
+<input type="date">
+
+<select>
+<option>Muito interesse em acolhimento</option>
+<option>Quero entender mais</option>
+<option>Não preciso</option>
+</select>
+
+<button onclick="nextStep()">Continuar</button>
+
+</div>
+
+<!-- Tela 5 -->
+<div class="step">
+
+<h1>Mentoria de Carreira</h1>
+
+<select>
+<option>Muito interesse</option>
+<option>Quero entender mais</option>
+<option>Não preciso</option>
+</select>
+
+<button onclick="nextStep()">Continuar</button>
+
+</div>
+
+<!-- Tela 6 -->
+<div class="step">
+
+<h1>Prontinho! 🎉</h1>
+
+<p>
+Sua inscrição foi concluída.<br><br>
+Você receberá no Slack as próximas orientações.<br><br>
+Nosso Bot iFamily Foodlover vai te acompanhar nesta jornada.
+</p>
+
+<button>Finalizar</button>
+
+</div>
+
+</div>
+
+<script>
+
+let currentStep=0;
+let selectedProfile='';
+
+const steps=document.querySelectorAll('.step');
+const progress=document.getElementById('progress');
+
+function nextStep(){
+steps[currentStep].classList.remove('active');
+currentStep++;
+if(currentStep<steps.length){
+steps[currentStep].classList.add('active');
+progress.style.width=((currentStep+1)/steps.length)*100+'%';
+}
+}
+
+function selectProfile(el,profile){
+document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));
+el.classList.add('selected');
+selectedProfile=profile;
+
+if(profile==='outro'){
+document.getElementById('outroCampo').classList.remove('hidden');
+}else{
+document.getElementById('outroCampo').classList.add('hidden');
+}
+
+if(profile==='parceiro' || profile==='adocao'){
+document.getElementById('acolhimento').classList.add('hidden');
+}else{
+document.getElementById('acolhimento').classList.remove('hidden');
+}
+}
+
+for(let i=1;i<=42;i++){
+let option=document.createElement('option');
+option.text=i+' semanas';
+document.getElementById('semanas').appendChild(option);
+}
+
+</script>
+
+</body>
+</html>
